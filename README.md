@@ -1,5 +1,8 @@
 # Worth a moment
 
+Public demo: https://airplanethoughts.github.io/worth-a-moment/
+
+
 A browser-local decision comparison app for everyday tasks, purchases versus saving, and time or feelings invested in a relationship.
 
 ## Run locally
@@ -40,7 +43,9 @@ Definitions, saved decisions, and follow-ups use browser localStorage. They do n
 - `dist/numbers.js`: numerical dashboard and forecast weighting.
 - `dist/personal.js`: personal scales, priorities, and actual-outcome follow-ups.
 
-The `.openai/hosting.json` file in the Sites checkout identifies the existing private deployment. It is not required for local use. A GitHub copy by itself does not enable automatic deployment or publish a GitHub Pages site.
+The `.github/workflows/pages.yml` workflow tests the app and deploys only `dist/` to GitHub Pages on pushes to `main`. GitHub Pages must use GitHub Actions as its publishing source. The `.openai/hosting.json` file in the separate Sites checkout identifies the earlier demo and is not required here.
+
+Browser records are origin-specific: to move decisions from the earlier demo, use History → Download decision backup there, then History → Restore from backup here. Saved priorities and separate reward-model observations are not included in that backup and stay at the earlier origin. Google OAuth must authorize `https://airplanethoughts.github.io` as a JavaScript origin; changing hosts does not complete Google’s public-access verification.
 
 ## Experimental learned estimates
 
