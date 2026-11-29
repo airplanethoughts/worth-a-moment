@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WAM//Verification fixtures//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:WAM verification demo
+BEGIN:VEVENT
+UID:wam-verification-demo-1@demo.invalid
+DTSTAMP:20261128T200000Z
+DTSTART:20261202T210000Z
+DTEND:20261202T220000Z
+SUMMARY:WAM DEMO - study session
+DESCRIPTION:Fictional verification fixture. No real attendees or location.
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:wam-verification-demo-2@demo.invalid
+DTSTAMP:20261128T200000Z
+DTSTART:20261202T213000Z
+DTEND:20261202T223000Z
+SUMMARY:WAM DEMO - project review
+DESCRIPTION:Fictional overlapping event for busy-time demonstration.
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

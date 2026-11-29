@@ -1,0 +1,11 @@
+Fictional email fixture — not sent. Deliver only to a demo account you control.
+
+Subject: WAM DEMO - community sketch evening
+
+This is a fictional invitation used only to demonstrate WAM's Google integration. No real event or venue exists.
+
+Join a short community sketch evening at 2026-12-02T17:00:00-08:00.
+The activity lasts 45 minutes. Total cost: $0. Travel time: 0 minutes (online demo). Expected effort: light.
+
+Please review the invitation before making a plan. No booking or purchase is needed.
+Fictional organizer: organizer@demo.invalid (do not send mail to this address).
