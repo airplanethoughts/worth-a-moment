@@ -13,6 +13,7 @@ jobs:
       - run: node test-activity-suggestions.cjs
       - run: node test-calendar-context.cjs
       - run: node test-calendar-connection.cjs
+      - run: node test-calendar-selection.cjs
       - run: node test-gmail-connection.cjs
       - run: node test-life-context.cjs
       - run: node test-serendipity.cjs
