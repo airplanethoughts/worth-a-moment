@@ -56,3 +56,17 @@ No successful review, assessment, production-client replacement, or non-test-acc
 - https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification
 - https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification
 - https://developers.google.com/identity/protocols/oauth2/production-readiness/overview
+
+## November 30 recheck
+
+After the requested 24-hour interval, the production branding check was retried. It still reports that the project homepage is not registered to the owner. A fresh Search Console settings check, signed in as the same project-owner account, reports “You are a verified owner” for `https://airplanethoughts.github.io/`; the property was added on November 28. OAuth brand approval remains unresolved. A request for manual review is pending owner approval; no manual review submission or scope submission is claimed. The real production-client demonstration video is still unrecorded.
+
+Proposed factual manual-review explanation:
+
+> The homepage is https://airplanethoughts.github.io/worth-a-moment/. Google Search Console settings confirms verified ownership of the enclosing URL-prefix property https://airplanethoughts.github.io/ for the Google account that owns this Cloud project. The property was verified on November 28, 2026. We waited more than 24 hours and retried branding on November 30; the automated check still reports that the homepage is not registered to us. Please review the mismatch and advise whether an exact-path property or another form of ownership proof is required for this GitHub Pages hostname. We are not claiming brand or scope approval.
+
+## November 30 approved appeal preparation
+
+The owner explicitly approved manual review of the ownership mismatch. The appeal flow was opened and a factual explanation entered under Other, rather than declaring Google had approved the app. Its combined Prepare for verification page keeps Confirm disabled while scope justification, intended usage, and demonstration video are missing. Calendar and Gmail justifications have been entered in the Data Access form, with Email productivity selected. Save remains disabled without the YouTube video URL; these are prepared form values, not a submitted appeal or persisted scope review. The real video remains unrecorded.
+
+Important correction: Google's Data Access page states the unverified-app screen is expected for a test account during the demonstration and must appear in the video. Brand approval is not assumed to remove that warning, nor is it a prerequisite we should impose on recording when the combined submission requires a video. The account owner must handle consent. The session's browser controls cannot capture continuous video; the owner has been asked to start a selected-area screen recording so the assistant can guide actual UI use. No simulated consent or API data is acceptable evidence.
