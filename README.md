@@ -5,9 +5,15 @@ Public demo: https://airplanethoughts.github.io/worth-a-moment/
 
 A browser-local decision comparison app for everyday tasks, purchases versus saving, and time or feelings invested in a relationship.
 
-## Start with a quick decision
+## Start with a recommendation
 
-The default screen now asks for a decision in plain text, then groups missing estimates into two short sections: what each choice gives you and what it takes. Explicit minutes and dollar amounts are extracted separately for each option. A matching saved decision can supply reviewable starting estimates; unrelated activities are not treated as matches.
+**For you** is now the main screen. Choose available time and effort, confirm availability if no Calendar is loaded, and ask for one suggestion. WAM combines familiar activities, reviewed app sources, optional public listings and new low-cost experiments in one ranking. **I’ll try this** saves a plan; History records what actually happened afterward. **Another idea** does not imply dislike, and **Not for me** hides that activity without inventing an outcome.
+
+Check-ins from quick decisions and recommendations feed the same recommendation engine. Activity attributes allow tentative learning about new possibilities, while separate reward/worth targets, actual resource reports, contextual ridge models, forward checks and bounded exploration make the selection more personal. See [the recommendation model and its limits](docs/recommendations.md). The simple comparison remains available under **Have a specific decision?**.
+
+## Compare a specific decision
+
+The optional comparison asks for a decision in plain text, then groups missing estimates into two short sections: what each choice gives you and what it takes. Explicit minutes and dollar amounts are extracted separately for each option. A matching saved decision can supply reviewable starting estimates; unrelated activities are not treated as matches.
 
 Save the comparison, then open **History** to record which option you chose and how rewarding it was. Actual minutes and effort are optional. These records use the existing backup format. Earlier records can supply resource estimates when compatible; feelings from different scale definitions are not silently converted.
 
