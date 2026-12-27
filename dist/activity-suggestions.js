@@ -34,7 +34,7 @@ root.WamSuggestionPanel=function(parent,context,use){
  accept.onclick=()=>{if(selected!==chosen)return;const row=E.record(chosen,{id:crypto.randomUUID(),date:new Date().toISOString()});saved.push(row);if(persist()){accept.disabled=true;feedback.textContent='Saved as a plan, not a completed activity. Check in through History after you try it.';render();}else{saved.pop();feedback.textContent='Could not save in this browser.';}};
  another.onclick=()=>{skipped.push(chosen.title);run();};hide.onclick=()=>{blocked.push(chosen.title);blocked=blocked.slice(-100);savePreferences();run();message.textContent+=' Hidden that activity. You can reset hidden activities in settings.';};compare.onclick=()=>{if(root.WamQuickDecision?.startIdea)root.WamQuickDecision.startIdea(chosen);else use({...chosen,manualWindow:!calendarReady});};
  }catch(e){message.textContent=e.message;}}
- go.onclick=()=>{skipped=[];run();};
+ go.onclick=()=>{skipped=[];run();if(selected&&root.innerWidth<=850)results.scrollIntoView({behavior:'smooth',block:'start'});};
  for(const event of ['wam:life-sources-changed','wam:outcomes-updated','wam:history-restored'])root.addEventListener(event,invalidate);document.addEventListener('wam:outcomes-updated',invalidate);document.addEventListener('wam:history-restored',invalidate);
  const api={element:box,invalidate,context};root.WamRecommendationPanel=api;return api;
 };
