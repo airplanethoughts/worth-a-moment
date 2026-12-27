@@ -5,6 +5,18 @@ Public demo: https://airplanethoughts.github.io/worth-a-moment/
 
 A browser-local decision comparison app for everyday tasks, purchases versus saving, and time or feelings invested in a relationship.
 
+## Start with a quick decision
+
+The default screen now asks for a decision in plain text, then groups missing estimates into two short sections: what each choice gives you and what it takes. Explicit minutes and dollar amounts are extracted separately for each option. A matching saved decision can supply reviewable starting estimates; unrelated activities are not treated as matches.
+
+Save the comparison, then open **History** to record which option you chose and how rewarding it was. Actual minutes and effort are optional. These records use the existing backup format. Earlier records can supply resource estimates when compatible; feelings from different scale definitions are not silently converted.
+
+Quick scores reuse `TradeoffCore.weightedTradeoff` with disclosed priority presets and normalization scales. They represent preference fit, not happiness forecasts or success probabilities. An optional spending limit and stated-boundary flag produce separate warnings without forcing the numerical preference score to zero. Full customization, income, preparation, connections and research remain under Detailed tools or their existing tabs.
+
+Automatic corrections reuse the checked ridge calibration engines. Each activity label is matched conservatively; the unchosen option provides no actual outcome. At least ten comparable outcomes and four chronological checks are needed, and a correction must outperform original forecasts before it changes the score. Sparse history is shown as a past experience, not presented as a validated prediction. Re-entered outcomes replace the record rather than adding duplicate training examples.
+
+Relevant files: `dist/quick-decision-core.js`, `dist/quick-decision.js`, `dist/quick-decision.css`, `test-quick-decision.cjs`.
+
 ## Run locally
 
 No build step or dependencies are required. Serve the `dist` folder:
