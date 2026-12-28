@@ -1,0 +1,4 @@
+CREATE TABLE ai_usage (
+  day TEXT PRIMARY KEY NOT NULL,
+  requests INTEGER NOT NULL DEFAULT 0
+);

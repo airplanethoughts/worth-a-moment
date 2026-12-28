@@ -1,0 +1,32 @@
+# Optional language-model ideas
+
+WAM’s local recommender remains the default. The optional sharing review sends a minimal packet only after a visitor selects individual loaded context items, edits their text, reviews the exact packet, and presses Send. Google connection consent does not authorize OpenAI sharing.
+
+Every context checkbox starts off. Calendar snippets start with busy intervals, not titles. Gmail choices expose only excerpts from messages the visitor previously selected for reading. Check-ins expose the chosen activity, reported reward/worth and optional actual resources; full reflections, account addresses, attachments, Google tokens and unselected history are not automatically included. Selecting text containing personal details shares those details; the editor and preview let visitors remove them.
+
+Editing context, goals, constraints, source state or access code invalidates approval. A request uses an immutable copy of the preview. Source changes and revocation cancel pending work and discard stale results. An abort cannot recall text already sent. The server adds fixed app instructions and forwards no additional personal context. AI-generated ideas enter the same local, constraint-filtered recommendation pool.
+
+## Backend
+
+The API-only Cloudflare Worker is built with `node backend/build.cjs --api-only`. Frontend hosting stays on GitHub Pages. `backend/wrangler.toml` records the selected Worker and quota database once hosting setup is complete. D1 stores only daily request counts; it does not store prompts, selected excerpts, model responses, API keys or access codes.
+
+Runtime secrets: `OPENAI_API_KEY` and `WAM_AI_ACCESS_CODE`. Runtime settings: `OPENAI_MODEL=gpt-6-luna`, `WAM_AI_DAILY_LIMIT=10`. The per-day request cap is global across the application and resets at UTC midnight. Failed provider requests also consume a reservation; it is a request cap, not a dollar spending cap. The provider’s billing/credit settings remain separate.
+
+The Worker permits only its own origin and `https://airplanethoughts.github.io`, authenticates a testing access code, rejects oversized/unreviewed packets, reserves quota atomically, and calls the fixed OpenAI Responses endpoint. It uses strict structured outputs, `store:false`, bounded output and a timeout. It never returns raw provider error bodies or logs request bodies. Normal client requests do not carry Google credentials. Access codes stay in browser memory and must never be confused with an OpenAI API key.
+
+Use the official Wrangler CLI to deploy. After Cloudflare authorization:
+
+1. Create the D1 quota database and fill its actual ID in `backend/wrangler.toml`.
+2. Apply `backend/drizzle/0000_ai_usage.sql` to the remote database.
+3. Deploy the built API Worker.
+4. Use `backend/put-secret.mjs` to send confirmed local secret values to Wrangler over stdin, without printing the values. The OpenAI key comes only from the user-confirmed root `.env.local`; the WAM access code uses ignored `backend/.env.access.local`.
+5. Put the returned public Worker origin in `dist/ai-config.js`. That file contains only a public service address, never secrets.
+6. Check `/api/ai-status`, test a synthetic approved packet, then publish the frontend and updated privacy policy. Real personal context still requires its visitor’s review and Send action.
+
+The API key setup and a synthetic `gpt-6-luna` call have been verified. Cloudflare account authorization is a separate prerequisite; do not describe the cloud feature as active before hosted checks pass.
+
+## Privacy and limitations
+
+WAM requests no provider-side response storage, but `store:false` does not eliminate OpenAI’s default abuse-monitoring retention. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) describe retention and eligible exceptions. No personal context was used for setup smoke tests.
+
+Model ideas cannot book, buy, message, browse, or establish event availability. Source references must match approved item IDs. Real-world event suggestions are phrased as investigating a supplied source, not as confirmed attendance. All output is rendered as text and passes local resource/source-format checks. Generated estimates remain uncertain.

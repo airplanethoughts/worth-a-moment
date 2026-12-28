@@ -1,0 +1,9 @@
+.backend-build/
+.sites-runtime/
+.env
+.env.*
+!.env.example
+
+node_modules/
+.wrangler/
+.backend-dry-run/

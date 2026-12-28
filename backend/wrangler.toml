@@ -1,0 +1,15 @@
+name = "wam-ai"
+main = "../.backend-build/server/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+OPENAI_MODEL = "gpt-6-luna"
+WAM_AI_DAILY_LIMIT = "10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wam-ai-quota"
+# Filled with the actual database ID after Cloudflare authorization.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle"
