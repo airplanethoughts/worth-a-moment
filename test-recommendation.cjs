@@ -27,3 +27,11 @@ const goodRank=E.recommend({...params,records:rows,effortLimit:5}).ranked.find(a
 assert.equal(E.observations([{...completed,recommendation:{...completed.recommendation,plannedStart:now+86400000}}],end+2000).length,0);
 
 const classInput={...input,task:'Go to class',a:{duration:30,money:0,effort:1,reward:10}};const classRecord=Q.outcome(Q.record(classInput,Q.calculate(classInput),'class',new Date(now-86400000).toISOString()),{choice:'do',reward:10,duration:30,effort:1},new Date(now-7200000).toISOString());assert(!E.recommend({...params,records:[classRecord]}).ranked.some(a=>a.source==='familiar'&&a.title==='Go to class'),'past attendance is not proof a new class exists now');
+
+const aiOpportunity={id:'ai:test',title:'Draw a fictional book jacket',source:'ai',category:'creative',minutes:25,effort:2,money:0,aiReason:'Responds to the reviewed creative request.'};
+const aiRanking=E.recommend({...params,records:[alt],opportunities:[aiOpportunity,opportunity]});
+assert(aiRanking.ranked.some(a=>a.source==='ai'));
+assert(!aiRanking.ranked.some(a=>a.source==='experiment'),'feasible reviewed AI ideas replace generic fallback experiments');
+assert(aiRanking.ranked.some(a=>a.source==='familiar'),'personal outcome candidates still compete');
+assert(aiRanking.ranked.some(a=>a.source==='opportunity'),'real source candidates still compete');
+assert(E.recommend({...params,opportunities:[{...aiOpportunity,money:10}]}).ranked.some(a=>a.source==='experiment'),'infeasible AI ideas do not suppress feasible local fallbacks');
