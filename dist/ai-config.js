@@ -1,2 +1,2 @@
-/* Public service address only. Never put an API key or access code in this file. */
-globalThis.WamAIConfig={origin:''};
+/* Public service address only. Never put credentials in this file. */
+globalThis.WamAIConfig={origin:'https://wam-ai.wam-github-pages.workers.dev'};

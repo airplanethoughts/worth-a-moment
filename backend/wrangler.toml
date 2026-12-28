@@ -10,6 +10,5 @@ WAM_AI_DAILY_LIMIT = "10"
 [[d1_databases]]
 binding = "DB"
 database_name = "wam-ai-quota"
-# Filled with the actual database ID after Cloudflare authorization.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b24bf492-ce32-48e1-9c50-2ad4e58e575b"
 migrations_dir = "drizzle"

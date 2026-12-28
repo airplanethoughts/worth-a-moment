@@ -51,7 +51,7 @@ Effort is self-reported. Sleep and meals provide context but are not converted i
 
 ## Data and privacy
 
-Definitions, saved decisions, and follow-ups use browser localStorage. They do not sync across devices and may be lost when browser storage is cleared. Do not put sensitive personal details into a shared device. The static app has no backend, analytics, AI requests, or external JavaScript dependencies. Research links lead to external sources when opened.
+Definitions, saved decisions, and follow-ups use browser localStorage. They do not sync across devices and may be lost when browser storage is cleared. Do not put sensitive personal details into a shared device. The default decision engine runs locally without AI requests. An optional OpenAI idea generator uses a protected Cloudflare backend only after explicit sharing review; see [AI sharing and deployment](docs/ai-sharing.md). WAM has no app analytics. Research links lead to external sources when opened.
 
 ## Files
 
@@ -206,7 +206,7 @@ Research inspiration: contextual bandit exploration/exploitation (Microsoft Rese
 
 Gmail now has a separate, explicit **Connect Gmail (read-only)** action using `gmail.readonly`. Enable Gmail API in WAM's Google Cloud project. Google classifies this as a restricted scope; the app is for its approved Google Testing users until applicable verification is completed. No Gmail permission is inferred from Calendar consent. Connecting alone does not list mail: the visitor clicks Refresh, then selects messages to read.
 
-The browser lists at most 40 matching messages received within 14 days. Search does not override the received-date filter. It fetches full text only for up to ten selected current-list IDs; attachments are ignored. Account identity, bodies, snippets, reviewed possibilities and tokens are session memory, not repository or server data. No AI service receives email text. Disconnecting revokes the Google client grant, clearing both app connections since Google revocation can cover all scopes. Reload requires reconnecting.
+The browser lists at most 40 matching messages received within 14 days. Search does not override the received-date filter. It fetches full text only for up to ten selected current-list IDs; attachments are ignored. Account identity, bodies, snippets, reviewed possibilities and tokens are session memory, not repository or server data. No AI service receives email text automatically. The optional language-model feature can send only individually selected, editable excerpts after a separate preview and Send action. Disconnecting revokes the Google client grant, clearing both app connections since Google revocation can cover all scopes. Reload requires reconnecting.
 
 Selected emails become source-backed **possibilities to review**. Keyword labels identify possible invitations/events/deadlines/opportunities; selected messages can still be reviewed without a matching label. This is bounded local extraction, not an LLM that understands all correspondence. Explicit ISO timestamps appear as evidence; ambiguous dates, fixed versus flexible timing, duration, effort and cost require review. Cancellation/closed-registration wording blocks a source. Future calendar events can produce inferred preparation proposals (up to ten), with their real event start as the finish-by boundary. Calendar entries do not prove attendance or necessity of preparation.
 

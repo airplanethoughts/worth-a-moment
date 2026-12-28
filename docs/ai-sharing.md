@@ -23,7 +23,7 @@ Use the official Wrangler CLI to deploy. After Cloudflare authorization:
 5. Put the returned public Worker origin in `dist/ai-config.js`. That file contains only a public service address, never secrets.
 6. Check `/api/ai-status`, test a synthetic approved packet, then publish the frontend and updated privacy policy. Real personal context still requires its visitor’s review and Send action.
 
-The API key setup and a synthetic `gpt-6-luna` call have been verified. Cloudflare account authorization is a separate prerequisite; do not describe the cloud feature as active before hosted checks pass.
+The production API origin is `https://wam-ai.wam-github-pages.workers.dev`. The OpenAI key and WAM testing access code are stored as Cloudflare runtime secrets. The code is available to the owner only in the ignored local file `backend/.env.access.local`; it must be entered under AI service access for each browser session. Do not publish that code or the OpenAI key.
 
 ## Privacy and limitations
 
