@@ -25,6 +25,7 @@ jobs:
       - run: node test-ai-sharing.cjs
       - run: node test-ai-backend.cjs
       - run: node test-ai-personalization.cjs
+      - run: node test-meta-learning.cjs
       - run: node test-recommendation.cjs
       - run: node test-quick-decision.cjs
       - run: node test-model.cjs

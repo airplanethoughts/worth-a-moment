@@ -225,3 +225,7 @@ Public discovery uses the documented Come Alone / Meet & Mint JSON directory and
 With no applicable listing or history, WAM can propose a clearly labelled, low-cost creative experiment. These are rule-based combinations, not invented local venues or claims of generative AI understanding. An available time window must be checked against a loaded calendar or explicitly confirmed by the user. A user can compare the recommendation through the existing model and later report how it went. Selected-source provenance and reasoning are retained only with an explicitly saved comparison.
 
 Run `node test-serendipity.cjs` alongside existing tests. Live public-feed checks verify transport/data format; synthetic behavioral tests verify selection logic. Neither establishes that a recommendation will be enjoyable or an event will still have space.
+
+## Lightweight meta-learning
+
+The local expert ensemble stays inactive until real prospective check-ins outperform the current model. See [the activation rules, overfitting safeguards and tests](docs/meta-learning.md). No extra API calls or input forms are required.
