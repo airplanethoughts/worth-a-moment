@@ -10,7 +10,7 @@ Editing context, goals, constraints, source state or access code invalidates app
 
 The API-only Cloudflare Worker is built with `node backend/build.cjs --api-only`. Frontend hosting stays on GitHub Pages. `backend/wrangler.toml` records the selected Worker and quota database once hosting setup is complete. D1 stores only daily request counts; it does not store prompts, selected excerpts, model responses, API keys or access codes.
 
-Runtime secrets: `OPENAI_API_KEY` and `WAM_AI_ACCESS_CODE`. Runtime settings: `OPENAI_MODEL=gpt-6-luna`, `WAM_AI_DAILY_LIMIT=10`. The per-day request cap is global across the application and resets at UTC midnight. Failed provider requests also consume a reservation; it is a request cap, not a dollar spending cap. The provider’s billing/credit settings remain separate.
+Runtime secrets: `OPENAI_API_KEY` and `WAM_AI_ACCESS_CODE`. Runtime settings: `OPENAI_MODEL=gpt-6-luna`, `WAM_AI_DAILY_LIMIT=20`. The per-day request cap is global across the application and resets at UTC midnight. Failed provider requests also consume a reservation; it is a request cap, not a dollar spending cap. The provider’s billing/credit settings remain separate.
 
 The Worker permits only its own origin and `https://airplanethoughts.github.io`, authenticates a testing access code, rejects oversized/unreviewed packets, reserves quota atomically, and calls the fixed OpenAI Responses endpoint. It uses strict structured outputs, `store:false`, bounded output and a timeout. It never returns raw provider error bodies or logs request bodies. Normal client requests do not carry Google credentials. Access codes stay in browser memory and must never be confused with an OpenAI API key.
 
@@ -50,3 +50,5 @@ Recommendation version 3 records activity format alongside the existing features
 Run `node test-ai-personalization.cjs` for grounding, paraphrase repetition, exposure expiry, contextual ranking, feedback/resource transfer, hard-limit and legacy checks. `backend/eval-novelty.mjs` runs optional paid hosted checks on fictional fixtures only; its outputs are review samples, not proof of product efficacy.
 
 The model request explicitly uses low reasoning effort and a 3,500-token combined output allowance. Earlier live fixtures exposed incomplete responses when the default processing budget consumed the entire smaller allowance; incomplete/refused responses remain rejected. The application does not automatically retry a paid request. Safe failure codes distinguish quality rejection, timeout and service failure without returning private model output.
+
+The deployed global request cap is 20 per UTC day, leaving headroom after setup evaluations; the code defaults to 10 and bounds configured values at 30. It remains a request cap, not a dollar budget. Fictional hosted fixtures and a browser sharing/generation/alternative/exposure-memory flow passed after the response-budget fix. No real personal context was re-sent during this update.
