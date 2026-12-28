@@ -38,3 +38,15 @@ Generation explicitly asks for substantive new activities, including ideas the v
 WAM requests no provider-side response storage, but `store:false` does not eliminate OpenAI’s default abuse-monitoring retention. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) describe retention and eligible exceptions. No personal context was used for setup smoke tests.
 
 Model ideas cannot book, buy, message, browse, or establish event availability. Source references must match approved item IDs. Real-world event suggestions are phrased as investigating a supplied source, not as confirmed attendance. All output is rendered as text and passes local resource/source-format checks. Generated estimates remain uncertain.
+
+## Context and novelty checks (December 27, 2026)
+
+Generated ideas now include exact quotes from approved items (or the reviewed request), a short user-facing application of that detail, an explicit activity format and an explanation of the new angle. The server and client reject invented quotes or unapproved references. This verifies reference integrity, not the semantic usefulness of an idea. A bounded context-link component (at most 12 ranking points) helps prevent shortest/easiest generic ideas from always winning.
+
+A browser-local 30-day exposure memory excludes recently displayed AI ideas, generic experiments and some close paraphrases. Familiar candidates backed by actual check-ins can still recur. It stores at most 60 titles/formats/timestamps, has a clear control and never labels exposure or skipping as enjoyment. Sharing a summary of this memory with the model requires selecting its checkbox in a fresh preview. Local comparison does not send history. Semantic repetition detection is heuristic and cannot catch every rephrasing. Failed or entirely repeated output triggers no automatic paid retry.
+
+Recommendation version 3 records activity format alongside the existing features. Actual chosen check-ins weakly transfer satisfaction/worth evidence between formats and categories; four actual measurements can weakly adjust resource estimates for a new activity of the same format. Exact activity evidence remains stronger. Old version-2 records remain readable and eligible for follow-up without inventing missing format data. A saved plan is not a completed outcome. New note/context choices remain unchecked by default.
+
+Run `node test-ai-personalization.cjs` for grounding, paraphrase repetition, exposure expiry, contextual ranking, feedback/resource transfer, hard-limit and legacy checks. `backend/eval-novelty.mjs` runs optional paid hosted checks on fictional fixtures only; its outputs are review samples, not proof of product efficacy.
+
+The model request explicitly uses low reasoning effort and a 3,500-token combined output allowance. Earlier live fixtures exposed incomplete responses when the default processing budget consumed the entire smaller allowance; incomplete/refused responses remain rejected. The application does not automatically retry a paid request. Safe failure codes distinguish quality rejection, timeout and service failure without returning private model output.

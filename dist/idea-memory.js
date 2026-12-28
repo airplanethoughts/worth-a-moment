@@ -1,0 +1,11 @@
+/* Local exposure memory: shown is not tried, skipped is not disliked. */
+(function(root){'use strict';
+const FORMATS=['making','observation','comparison','roleplay','reflection','movement','learning','conversation','rest','planning'];
+const clean=s=>typeof s==='string'?s.trim().slice(0,160):'';
+function family(a){const t=(typeof a==='string'?a:a.title||'').toLowerCase();if(/\b(museum|exhibit|exhibition)\b/.test(t)&&/\b(label|labels|object|objects)\b/.test(t))return 'object-exhibit';if(/\b(imaginary|invent|invented)\b/.test(t)&&/\bmap\b/.test(t))return 'imaginary-map';if(/\b(screen.free|quiet)\b/.test(t)&&/\b(pause|break|rest)\b/.test(t))return 'quiet-pause';return '';}
+function tokens(a){return new Set((typeof a==='string'?a:a.title||'').toLowerCase().replace(/\b(sketch|sketching|draw|drawing)\b/g,'draw').replace(/\b(write|writing|draft)\b/g,'write').match(/[a-z]{3,}/g)?.filter(t=>!['the','and','for','with','your','into','from','tiny','small','ordinary','everyday','give','make','create','take','minutes','minute','new','different','activity'].includes(t))||[]);}
+function near(a,b){const title=x=>clean(typeof x==='string'?x:x.title).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(title(a)&&title(a)===title(b))return true;const fa=family(a),fb=family(b);if(fa&&fa===fb)return true;const aa=tokens(a),bb=tokens(b),intersection=[...aa].filter(t=>bb.has(t)).length;return intersection>=3&&intersection/Math.max(1,new Set([...aa,...bb]).size)>=.55;}
+function recent(rows,now=Date.now()){return (Array.isArray(rows)?rows:[]).filter(r=>r&&clean(r.title)&&Number.isFinite(r.shownAt)&&r.shownAt<=now&&now-r.shownAt<30*86400000).slice(-60).map(r=>({title:clean(r.title),category:clean(r.category),format:FORMATS.includes(r.format)?r.format:null,shownAt:r.shownAt}));}
+function remember(rows,a,now=Date.now()){const out=recent(rows,now).filter(r=>!near(r,a));out.push({title:clean(a.title),category:clean(a.category),format:FORMATS.includes(a.format)?a.format:null,shownAt:now});return out.slice(-60);}
+const api={FORMATS,family,tokens,near,recent,remember};if(typeof module==='object'&&module.exports)module.exports=api;root.WamIdeaMemory=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
