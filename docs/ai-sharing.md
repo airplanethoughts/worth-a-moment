@@ -29,6 +29,10 @@ The production API origin is `https://wam-ai.wam-github-pages.workers.dev`. The 
 
 Hosted status and an authenticated synthetic request passed on December 27, 2026: OpenAI `gpt-6-luna` returned four format-validated ideas through the deployed Worker. No private calendar, email or check-in content was sent during setup. All calculation and connection tests passed before frontend publication.
 
+## Ingenuity
+
+Generation explicitly asks for substantive new activities, including ideas the visitor has never tried or requested. It can transfer small observable features from approved context into a different activity domain. These are tentative proposals, not hidden-trait inferences or guaranteed originality. Novelty does not bypass resource limits. The local engine ranks the candidates into one recommendation, and only actual chosen-outcome check-ins contribute learning evidence.
+
 ## Privacy and limitations
 
 WAM requests no provider-side response storage, but `store:false` does not eliminate OpenAI’s default abuse-monitoring retention. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) describe retention and eligible exceptions. No personal context was used for setup smoke tests.
