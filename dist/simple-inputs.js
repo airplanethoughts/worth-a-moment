@@ -11,7 +11,7 @@ for(const input of settings.querySelectorAll('input[id^="decisionWeight_"]')){
  importance.forEach((text,i)=>{const option=new Option(text,String(i));select.add(option);});select.id=input.id+'_simple';select.value=input.value;input.hidden=true;input.after(select);proxies.push({input,select});select.addEventListener('input',()=>{input.value=select.value;});select.addEventListener('change',()=>{input.value=select.value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));});
  const label=form.querySelector('label[for="'+input.id+'"]');if(label){label.htmlFor=select.id;label.textContent=label.textContent.replace(/\s*· importance 0–5/,'');}
 }
-const advanced=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Advanced: how strongly should savings count?';advanced.append(summary);
+const advanced=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Advanced: what counts as a big saving?';advanced.append(summary);
 const note=document.createElement('p');note.className='helper';note.textContent='These settings tell the model what counts as a big saving. They are adjustable assumptions, not measured energy. Keep the existing settings if you are unsure. Smaller amounts make a saving count more strongly.';advanced.append(note);
 for(const [key,title,example] of [
  ['money','A big money saving for me ($)','Example: 50 means saving $50 counts as a big improvement.'],
@@ -27,8 +27,8 @@ for(const [key,ids] of Object.entries(pairs)){
  const row=document.createElement('div');row.className='row';for(const id of ids){const input=$(id);if(!input)continue;const label=form.querySelector('label[for="'+id+'"]');const box=document.createElement('div');if(label)box.append(label);box.append(input);row.append(box);}benefits.append(row);groups.push({key,row});
 }
 settings.append(benefits);
-const oldHappiness=$('scoreHorizon').closest('details');if(oldHappiness){oldHappiness.open=false;oldHappiness.querySelector('summary').textContent='Optional: happiness timing and separate forecast settings';}
-const oldFit=$('fitDo_enjoyment')?.closest('details');if(oldFit){oldFit.open=false;oldFit.querySelector('summary').textContent='Optional: separate personal-fit index';}
+const oldHappiness=$('scoreHorizon').closest('details');if(oldHappiness){oldHappiness.open=false;oldHappiness.querySelector('summary').textContent='Optional: compare how you might feel now and later';}
+const oldFit=$('fitDo_enjoyment')?.closest('details');if(oldFit){oldFit.open=false;oldFit.querySelector('summary').textContent='Optional: how each choice fits your values';}
 const status=document.createElement('p');status.className='helper';status.setAttribute('role','status');benefits.append(status);
 function refresh(){for(const {input,select} of proxies)select.value=input.value;let count=0;for(const {key,row} of groups){row.hidden=Number($('decisionWeight_'+key).value)<=0;if(!row.hidden)count++;}status.textContent=count?'Only these selected benefits enter your tradeoff score.':'You have selected costs only. This comparison will not count enjoyment, connection or other possible benefits. Add a benefit above for a more complete comparison.';}
 form.addEventListener('input',refresh);form.addEventListener('change',refresh);form.addEventListener('reset',()=>setTimeout(refresh,0));for(const id of ['example','purchaseExample','relationshipExample','simpleResourceScore'])$(id)?.addEventListener('click',()=>setTimeout(refresh,0));refresh();
