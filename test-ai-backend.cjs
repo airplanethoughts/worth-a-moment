@@ -14,4 +14,16 @@ assert.equal((await handle(req('https://attacker.example'),env)).status,403);ass
 let r=await handle(req(),env);assert.equal(r.status,200);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.equal(r.headers.get('Access-Control-Allow-Origin'),'https://airplanethoughts.github.io');assert.equal((await r.json()).ideas.length,1);assert.equal(calls,1);assert.equal((await handle(req(),env)).status,200);assert.equal((await handle(req(),env)).status,429);assert.equal(calls,2);
 const health=await handle(new Request('https://wam.example/api/ai-status',{headers:{Origin:'https://airplanethoughts.github.io'}}),env);const summary=await health.text();assert(!summary.includes('synthetic-key'));assert(!summary.includes('synthetic-access'));
 count=0;env.TEST_FETCH=async()=>new Response(JSON.stringify({status:'incomplete',output:[]}));assert.equal((await handle(req(),env)).status,502);
+// Invite codes must isolate tester usage while sharing the global ceiling.
+const {createHash}=require('node:crypto'),token='wam-beta-'+ 'a'.repeat(43),usage=new Map();
+env.WAM_AI_INVITES=JSON.stringify([{id:'test1',hash:createHash('sha256').update(token).digest('hex'),dailyLimit:1,expiresAt:new Date(Date.now()+86400000).toISOString()}]);
+env.DB={prepare(sql){return {bind(key,limit){return {async first(){const n=usage.get(key)||0;if(n>=limit)return null;usage.set(key,n+1);return {requests:n+1};},async run(){usage.set(key,Math.max(0,(usage.get(key)||0)-1));}};}};}};
+const accessReq=auth=>new Request('https://wam.example/api/ai-access',{headers:{Authorization:'Bearer '+auth}});
+let verified=await handle(accessReq(token),env);assert.equal(verified.status,200);let info=await verified.json();assert.equal(info.role,'tester');assert.equal(info.dailyRequestLimit,1);assert(!JSON.stringify(info).includes(token));assert.equal(usage.size,0);
+assert.equal((await handle(req(undefined,token,'{}'),env)).status,400);assert.equal(usage.size,0);
+// Provider failures still consume a slot, but only for that invite.
+assert.equal((await handle(req(undefined,token),env)).status,502);assert.equal((await handle(req(undefined,token),env)).status,429);
+assert.equal((await handle(req(),env)).status,502);
+usage.clear();usage.set(new Date().toISOString().slice(0,10),2);assert.equal((await handle(req(undefined,token),env)).status,429);assert.equal(usage.get('tester/test1/'+new Date().toISOString().slice(0,10)),0);
+const invite=JSON.parse(env.WAM_AI_INVITES);invite[0].expiresAt='2020-01-01';env.WAM_AI_INVITES=JSON.stringify(invite);assert.equal((await handle(accessReq(token),env)).status,401);env.WAM_AI_INVITES='{broken';assert.equal((await handle(accessReq(token),env)).status,401);assert.equal((await handle(accessReq('wrong'),env)).status,401);
 console.log('AI backend passed: strict origins, authentication, fail-closed setup, durable quota reservation, bounded input, no upstream calls before validation, structured output, refusal/incomplete handling and no secret disclosure.');})().catch(e=>{console.error(e.message);process.exitCode=1;});

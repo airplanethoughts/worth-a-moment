@@ -2,6 +2,7 @@ const assert=require('node:assert/strict'),E=require('./dist/recommendation-core
 const now=Date.parse('2026-12-27T12:00:00Z'),start=now+60000,end=start+3600000;
 const params={start,end,now,effortLimit:3,spendLimit:0};
 let r=E.recommend(params);assert(r.recommendation);assert.equal(r.recommendation.source,'experiment');assert.equal(r.observations,0);assert.equal(r.models.reward.ready,false);assert(r.ranked.every(a=>a.money===0&&a.end<=end));assert(r.ranked.every(a=>a.components.exploration<=.09));
+const effortPair=[1,3].map((effort,i)=>({title:'Fictional equal-length activity '+i,source:'opportunity',category:'learning',minutes:15,effort,money:0}));const cold=E.recommend({...params,opportunities:effortPair}).ranked.filter(a=>a.source==='opportunity');assert.equal(cold.length,2);assert.equal(cold[0].components.effort,cold[1].components.effort);assert(E.recommend({...params,effortLimit:1}).ranked.every(a=>a.effort<=1));assert(E.recommend(params).ranked.some(a=>a.effort===2));
 assert.equal(E.recommend({...params,events:[{busy:true,start,end}]}).recommendation,null);
 assert.equal(E.recommend({...params,excluded:r.ranked.map(a=>a.title)}).recommendation,null);
 const chosen=r.recommendation;const plan=E.record(chosen,{id:'plan',date:new Date(now).toISOString()});assert.equal(E.observations([plan],now+1e6).length,0);assert.equal(plan.personalScale.scoreDoNow,null);
