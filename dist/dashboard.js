@@ -2,7 +2,7 @@
 (function(root){
 'use strict';const $=id=>document.getElementById(id),add=(p,t,text,cls)=>{const e=document.createElement(t);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;p.append(e);return e;};
 const main=document.querySelector('main'),intro=document.querySelector('.intro'),layout=document.querySelector('main>.layout'),header=document.querySelector('header');
-header.replaceChildren();const brand=add(header,'div',undefined,'brand');brand.innerHTML='<span>◒</span> WAM';const nav=add(header,'nav',undefined,'workspace-nav');nav.setAttribute('aria-label','Workspace');nav.setAttribute('role','tablist');add(header,'span','Private on this device','local-badge');
+header.replaceChildren();const brand=add(header,'div',undefined,'brand');brand.innerHTML='<span>◒</span> WAM';const nav=add(header,'nav',undefined,'workspace-nav');nav.setAttribute('aria-label','Workspace');nav.setAttribute('role','tablist');add(header,'span','Saved on this device','local-badge');
 intro.replaceChildren();const introText=add(intro,'div');add(introText,'div','YOUR DECISION WORKSPACE','eyebrow');add(introText,'h1','Make the tradeoff clear.');add(introText,'p','One score. The costs behind it. Evidence from your own experience.');
 const stats=add(document.createDocumentFragment(),'div',undefined,'workspace-stats');stats.id='workspaceStats';intro.after(stats);
 const panes={},navButtons={},modes={},modeButtons={};const compare=document.createElement('section');compare.id='workspaceCompare';compare.className='workspace-pane';compare.setAttribute('role','tabpanel');compare.setAttribute('aria-labelledby','nav_compare');stats.after(compare);panes.compare=compare;

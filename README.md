@@ -188,7 +188,7 @@ Selecting an event offers possible exact-title/explicitly-linked history matches
 
 Calendar check-ins are retrospective observations, not pre-decision forecasts. They cannot qualify as original forecast/actual pairs in the calibration tests. The descriptive three-category worth-it estimate uses a Dirichlet(1,1,1) prior and appears after three reports. It is not a causal effect, dopamine measurement, or proven happiness prediction. Check-ins and selected-event provenance are included in the existing local decision backup. Unselected event feeds and tokens are never included.
 
-Run `node test-calendar-context.cjs` and `node test-calendar-connection.cjs` for pure model/auth lifecycle checks. Synthetic provider fixtures test UI behavior only; they do not prove hosted Google consent or live account access. Gmail and Slack are not implemented in this version.
+Run `node test-calendar-context.cjs` and `node test-calendar-connection.cjs` for pure model/auth lifecycle checks. Synthetic provider fixtures test UI behavior only; they do not prove hosted Google consent or live account access. Gmail has a separate read-only preview connection described below. Slack is not connected.
 
 ### One contextual suggestion stream
 

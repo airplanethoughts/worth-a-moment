@@ -14,3 +14,6 @@ assert.equal(S.suggest({start,end,now,records:[{...old,calendarSource:{key:'futu
 const contextual=S.suggest({start,end,now,events:[{key:'exam',title:'Exam study group',busy:true,start:start+7200000,end:start+10800000}],mode:'balanced'});assert(contextual.selected.some(a=>a.contextTitles.includes('Exam study group')));
 assert.throws(()=>S.suggest({start,end:start,now}));
 console.log('Activity suggestions passed: conflict/buffer filtering, budget, effort, unknown costs, chosen-only evidence, refusals, future leakage, controllable exploration, reproducible shuffling, and capped routine influence.');
+
+const overnight=S.windowRange('2026-12-28','23:30','01:00');assert.equal(overnight.minutes,90);assert(overnight.end>overnight.start);assert.equal(S.windowRange('2026-12-28','12:00','13:30').minutes,90);assert.equal(S.windowRange('2026-12-28','12:00','12:00').minutes,1440);assert.throws(()=>S.windowRange('2026-12-28','25:00','01:00'));assert.throws(()=>S.windowRange('bad','12:00','13:00'));
+const panel=require('node:fs').readFileSync('dist/activity-suggestions.js','utf8');assert(panel.includes('windowRange(date.value,from.value,to.value).minutes'),'AI sharing and local ranking must agree about overnight duration');
