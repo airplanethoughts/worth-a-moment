@@ -1,0 +1,10 @@
+async function feedbackRoute(request,env,origin){
+ if(!env.DB)return json({error:'Feedback is temporarily unavailable. Please try again later.'},503,origin);
+ if(request.method==='GET'){const access=await authenticate(request,env);if(access?.role!=='owner')return json({error:'Owner access required.'},401,origin);const rows=await env.DB.prepare("SELECT id, created_at, category, message FROM feedback WHERE created_at >= datetime('now', '-90 days') ORDER BY created_at DESC LIMIT 50").all();return json({feedback:rows.results||[]},200,origin);}
+ if(request.method!=='POST')return json({error:'Not found.'},404,origin);
+ if(!request.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Use the feedback form.'},400,origin);
+ let data;try{data=JSON.parse(await boundedBody(request));}catch{return json({error:'Invalid feedback.'},400,origin);}
+ if(!data||Object.keys(data).some(k=>!['id','category','message'].includes(k))||!/^[-a-f0-9]{36}$/.test(data.id||'')||!['bug','idea','confusing','other'].includes(data.category)||typeof data.message!=='string'||data.message.trim().length<10||data.message.length>2000)return json({error:'Write 10–2,000 characters and choose a feedback type.'},400,origin);
+ try{await env.DB.prepare("DELETE FROM feedback WHERE created_at < datetime('now', '-90 days')").run();const existing=await env.DB.prepare('SELECT id FROM feedback WHERE id = ?').bind(data.id).first();if(existing)return json({received:true,id:data.id},200,origin);
+ const row=await env.DB.prepare("INSERT INTO feedback (id, created_at, category, message) SELECT ?, datetime('now'), ?, ? WHERE (SELECT COUNT(*) FROM feedback WHERE created_at >= datetime('now', '-1 day')) < 100 ON CONFLICT(id) DO NOTHING RETURNING id").bind(data.id,data.category,data.message.trim()).first();if(!row)return json({error:'Feedback is busy today. Please try again later.'},429,origin);return json({received:true,id:row.id},201,origin);}catch{return json({error:'Could not save feedback. Your text is still here; please try again.'},503,origin);}
+}
